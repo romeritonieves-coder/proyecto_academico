@@ -1,0 +1,9 @@
+estudiante_id,grupo_id,fecha_matricula,estado
+1,1,2026-07-25 09:15:00-05,confirmada
+1,2,2026-07-25 09:20:00-05,confirmada
+2,1,2026-07-26 10:05:00-05,confirmada
+3,1,2026-07-26 14:30:00-05,confirmada
+4,3,2026-07-27 11:00:00-05,confirmada
+5,4,2026-07-28 16:10:00-05,confirmada
+6,4,2026-07-29 08:45:00-05,pendiente
+7,5,2026-07-30 15:20:00-05,confirmada

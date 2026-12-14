@@ -1,0 +1,6 @@
+codigo,curso_id,periodo_id,sede_id,docente_id,cupo,estado
+GRP-A1,1,2,1,1,30,abierto
+GRP-B1,2,2,1,2,25,abierto
+GRP-C1,3,2,1,3,25,abierto
+GRP-D1,4,2,2,4,35,abierto
+GRP-E1,5,2,3,4,30,abierto

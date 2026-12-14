@@ -1,0 +1,4 @@
+tabla,operacion,registro_id,valor_anterior,valor_nuevo,usuario,fecha
+sedes,INSERT,1,,"{""nombre"": ""Sede Principal Bucaramanga"", ""ciudad"": ""Bucaramanga"", ""estado"": ""activa""}",bkseducate,2026-01-10 08:00:00-05
+estudiantes,INSERT,1,,"{""documento"": ""1098765431"", ""nombres"": ""Carlos Andrés"", ""estado"": ""activo""}",bkseducate,2026-01-15 09:00:00-05
+matriculas,UPDATE,1,"{""estado"": ""pendiente""}","{""estado"": ""confirmada""}",bkseducate,2026-07-25 09:16:00-05

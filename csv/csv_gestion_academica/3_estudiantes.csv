@@ -1,0 +1,9 @@
+documento,nombres,apellidos,correo,telefono,estado,fecha_registro,programa_id
+1098765431,Carlos Andrés,Gómez Pérez,carlos.gomez@correo.edu.co,3104567890,activo,2026-01-15,1
+1098765432,María Fernanda,Rodríguez Silva,maria.rodriguez@correo.edu.co,3112345678,activo,2026-01-16,1
+1098765433,Juan Sebastián,Martínez López,juan.martinez@correo.edu.co,3129876543,activo,2026-01-17,2
+1098765434,Laura Camila,Hernández Díaz,laura.hernandez@correo.edu.co,3156781234,activo,2026-01-18,2
+1098765435,Andrés Felipe,Torres Castro,andres.torres@correo.edu.co,3165432198,activo,2026-01-20,3
+1098765436,Valentina,Rojas Morales,valentina.rojas@correo.edu.co,3178904561,activo,2026-01-21,3
+1098765437,Diego Alejandro,Vargas Ruiz,diego.vargas@correo.edu.co,3183216549,activo,2026-01-22,4
+1098765438,Sofía,Mendoza Ortiz,sofia.mendoza@correo.edu.co,3207891234,inactivo,2026-01-25,1
