@@ -1,0 +1,194 @@
+SET
+SET
+DELETE 0
+=== 4.1 Vista vw_estudiantes_programas ===
+CREATE VIEW
+ estudiante_id | documento | nombres  | apellidos |               programa               |      sede      |    ciudad     
+---------------+-----------+----------+-----------+--------------------------------------+----------------+---------------
+             1 | 1001      | Ana      | Álvarez   | Ingeniería de Sistemas               | Sede Principal | Bucaramanga
+             2 | 1002      | Bruno    | Benítez   | Ingeniería de Sistemas               | Sede Principal | Bucaramanga
+             3 | 1003      | Camila   | Castro    | Ingeniería de Sistemas               | Sede Principal | Bucaramanga
+             4 | 1004      | Diego    | Duarte    | Ingeniería de Sistemas               | Sede Principal | Bucaramanga
+             5 | 1005      | Elena    | Estrada   | Ingeniería de Sistemas               | Sede Principal | Bucaramanga
+             6 | 1006      | Felipe   | Fuentes   | Tecnología en Desarrollo de Software | Sede Cañaveral | Floridablanca
+             7 | 1007      | Gabriela | Gutiérrez | Tecnología en Desarrollo de Software | Sede Cañaveral | Floridablanca
+             8 | 1008      | Héctor   | Herrera   | Tecnología en Desarrollo de Software | Sede Cañaveral | Floridablanca
+             9 | 1009      | Isabel   | Ibarra    | Tecnología en Desarrollo de Software | Sede Cañaveral | Floridablanca
+            10 | 1010      | Javier   | Jiménez   | Administración de Empresas           | Sede Principal | Bucaramanga
+            11 | 1011      | Karen    | Kuri      | Administración de Empresas           | Sede Principal | Bucaramanga
+(11 rows)
+
+=== 4.2 Vista vw_grupos_detalle ===
+CREATE VIEW
+ grupo_id | periodo_nombre | curso_codigo | grupo_codigo |  sede_nombre   |    docente_nombre    | estado_grupo 
+----------+----------------+--------------+--------------+----------------+----------------------+--------------
+        1 | 2025-1         | BD-101       | BD-G1        | Sede Principal | Carlos Mendoza       | cerrado
+        2 | 2025-1         | PRG-102      | PRG-G1       | Sede Cañaveral | Laura Gómez          | cerrado
+        3 | 2025-2         | BD-101       | BD-G1        | Sede Principal | Carlos Mendoza       | cerrado
+        4 | 2025-2         | PRG-102      | PRG-G1       | Sede Cañaveral | Andrés Rojas         | cerrado
+        5 | 2025-2         | MAT-103      | MAT-G1       | Sede Principal | Laura Gómez          | cerrado
+        6 | 2026-2         | BD-101       | BD-G1        | Sede Principal | Carlos Mendoza       | abierto
+        7 | 2026-2         | PRG-102      | PRG-G1       | Sede Cañaveral | Carlos Mendoza       | abierto
+        8 | 2026-2         | MAT-103      | MAT-G1       | Sede Principal | Laura Gómez          | abierto
+        9 | 2026-2         | ING-202      | ING-G1       | Sede Principal | Laura Gómez          | abierto
+       10 | 2026-2         | EST-201      | EST-G1       | Sede Cañaveral | Sin docente asignado | abierto
+       11 | 2026-2         | ADM-105      | ADM-G1       | Sede Cañaveral | Andrés Rojas         | abierto
+       12 | 2026-2         | BD-101       | BD-G2        | Sede Cañaveral | Sin docente asignado | cancelado
+       13 | 2027-1         | BD-101       | BD-G1        | Sede Principal | Carlos Mendoza       | abierto
+(13 rows)
+
+=== 4.3 Vista vw_grupos_cupos ===
+CREATE VIEW
+ grupo_id | periodo | curso_codigo | grupo_codigo | cupo | matriculas_confirmadas | cupos_disponibles | porcentaje_ocupacion 
+----------+---------+--------------+--------------+------+------------------------+-------------------+----------------------
+        1 | 2025-1  | BD-101       | BD-G1        |    3 |                      3 |                 0 |               100.00
+        2 | 2025-1  | PRG-102      | PRG-G1       |    4 |                      2 |                 2 |                50.00
+        3 | 2025-2  | BD-101       | BD-G1        |    4 |                      3 |                 1 |                75.00
+        4 | 2025-2  | PRG-102      | PRG-G1       |    3 |                      2 |                 1 |                66.67
+        5 | 2025-2  | MAT-103      | MAT-G1       |    4 |                      2 |                 2 |                50.00
+        6 | 2026-2  | BD-101       | BD-G1        |    4 |                      4 |                 0 |               100.00
+        7 | 2026-2  | PRG-102      | PRG-G1       |    2 |                      2 |                 0 |               100.00
+        8 | 2026-2  | MAT-103      | MAT-G1       |    5 |                      3 |                 2 |                60.00
+        9 | 2026-2  | ING-202      | ING-G1       |    3 |                      2 |                 1 |                66.67
+       10 | 2026-2  | EST-201      | EST-G1       |    5 |                      1 |                 4 |                20.00
+       11 | 2026-2  | ADM-105      | ADM-G1       |    4 |                      0 |                 4 |                 0.00
+       12 | 2026-2  | BD-101       | BD-G2        |    5 |                      0 |                 5 |                 0.00
+       13 | 2027-1  | BD-101       | BD-G1        |    5 |                      0 |                 5 |                 0.00
+(13 rows)
+
+=== 4.4 Vista vw_grupos_pesos_actividades ===
+CREATE VIEW
+ grupo_id | periodo | curso_codigo | grupo_codigo | actividades_activas | suma_pesos_activos | distribucion_completa 
+----------+---------+--------------+--------------+---------------------+--------------------+-----------------------
+        1 | 2025-1  | BD-101       | BD-G1        |                   2 |             100.00 | t
+        2 | 2025-1  | PRG-102      | PRG-G1       |                   2 |             100.00 | t
+        3 | 2025-2  | BD-101       | BD-G1        |                   2 |             100.00 | t
+        4 | 2025-2  | PRG-102      | PRG-G1       |                   2 |             100.00 | t
+        5 | 2025-2  | MAT-103      | MAT-G1       |                   2 |             100.00 | t
+        6 | 2026-2  | BD-101       | BD-G1        |                   3 |             100.00 | t
+        7 | 2026-2  | PRG-102      | PRG-G1       |                   2 |              70.00 | f
+        8 | 2026-2  | MAT-103      | MAT-G1       |                   2 |             100.00 | t
+        9 | 2026-2  | ING-202      | ING-G1       |                   0 |               0.00 | f
+       10 | 2026-2  | EST-201      | EST-G1       |                   1 |              50.00 | f
+       11 | 2026-2  | ADM-105      | ADM-G1       |                   0 |               0.00 | f
+       12 | 2026-2  | BD-101       | BD-G2        |                   0 |               0.00 | f
+       13 | 2027-1  | BD-101       | BD-G1        |                   0 |               0.00 | f
+(13 rows)
+
+=== 4.5 Vista vw_notas_finales_confirmadas ===
+CREATE VIEW
+ matricula_id | periodo | curso_codigo | grupo_codigo |     estudiante     | nota_final |      clasificacion       
+--------------+---------+--------------+--------------+--------------------+------------+--------------------------
+            1 | 2025-1  | BD-101       | BD-G1        | Ana Álvarez        |       4.50 | aprobada
+            2 | 2025-1  | BD-101       | BD-G1        | Bruno Benítez      |       4.50 | aprobada
+            3 | 2025-1  | BD-101       | BD-G1        | Felipe Fuentes     |       2.40 | reprobada
+            4 | 2025-1  | PRG-102      | PRG-G1       | Ana Álvarez        |       3.80 | aprobada
+            5 | 2025-1  | PRG-102      | PRG-G1       | Gabriela Gutiérrez |       2.50 | reprobada
+            6 | 2025-2  | BD-101       | BD-G1        | Camila Castro      |       4.20 | aprobada
+            7 | 2025-2  | BD-101       | BD-G1        | Gabriela Gutiérrez |       3.50 | aprobada
+            8 | 2025-2  | BD-101       | BD-G1        | Héctor Herrera     |       3.00 | aprobada
+           11 | 2025-2  | MAT-103      | MAT-G1       | Ana Álvarez        |       4.00 | aprobada
+           12 | 2025-2  | MAT-103      | MAT-G1       | Javier Jiménez     |       3.60 | aprobada
+            9 | 2025-2  | PRG-102      | PRG-G1       | Bruno Benítez      |       2.80 | reprobada
+           10 | 2025-2  | PRG-102      | PRG-G1       | Felipe Fuentes     |       2.90 | reprobada
+           13 | 2026-2  | BD-101       | BD-G1        | Ana Álvarez        |       4.35 | aprobada
+           14 | 2026-2  | BD-101       | BD-G1        | Bruno Benítez      |       4.35 | aprobada
+           15 | 2026-2  | BD-101       | BD-G1        | Camila Castro      |       2.35 | reprobada
+           16 | 2026-2  | BD-101       | BD-G1        | Felipe Fuentes     |            | sin información completa
+           26 | 2026-2  | EST-201      | EST-G1       | Javier Jiménez     |            | sin información completa
+           24 | 2026-2  | ING-202      | ING-G1       | Bruno Benítez      |            | sin información completa
+           25 | 2026-2  | ING-202      | ING-G1       | Camila Castro      |            | sin información completa
+           21 | 2026-2  | MAT-103      | MAT-G1       | Ana Álvarez        |       4.80 | aprobada
+           22 | 2026-2  | MAT-103      | MAT-G1       | Héctor Herrera     |       3.30 | aprobada
+           23 | 2026-2  | MAT-103      | MAT-G1       | Javier Jiménez     |       2.20 | reprobada
+           17 | 2026-2  | PRG-102      | PRG-G1       | Gabriela Gutiérrez |            | sin información completa
+           18 | 2026-2  | PRG-102      | PRG-G1       | Héctor Herrera     |            | sin información completa
+(24 rows)
+
+=== 4.6 Vista materializada mv_indicadores_grupo_periodo ===
+DROP MATERIALIZED VIEW
+SELECT 13
+ grupo_id | periodo | curso_codigo | grupo_codigo | matriculas_confirmadas | porcentaje_ocupacion | notas_completas | aprobados | notas_incompletas | tasa_aprobacion_pct 
+----------+---------+--------------+--------------+------------------------+----------------------+-----------------+-----------+-------------------+---------------------
+        1 | 2025-1  | BD-101       | BD-G1        |                      3 |               100.00 |               3 |         2 |                 0 |               66.67
+        2 | 2025-1  | PRG-102      | PRG-G1       |                      2 |                50.00 |               2 |         1 |                 0 |               50.00
+        3 | 2025-2  | BD-101       | BD-G1        |                      3 |                75.00 |               3 |         3 |                 0 |              100.00
+        4 | 2025-2  | PRG-102      | PRG-G1       |                      2 |                66.67 |               2 |         0 |                 0 |                0.00
+        5 | 2025-2  | MAT-103      | MAT-G1       |                      2 |                50.00 |               2 |         2 |                 0 |              100.00
+        6 | 2026-2  | BD-101       | BD-G1        |                      4 |               100.00 |               3 |         2 |                 1 |               66.67
+        7 | 2026-2  | PRG-102      | PRG-G1       |                      2 |               100.00 |               0 |         0 |                 2 |                    
+        8 | 2026-2  | MAT-103      | MAT-G1       |                      3 |                60.00 |               3 |         2 |                 0 |               66.67
+        9 | 2026-2  | ING-202      | ING-G1       |                      2 |                66.67 |               0 |         0 |                 2 |                    
+       10 | 2026-2  | EST-201      | EST-G1       |                      1 |                20.00 |               0 |         0 |                 1 |                    
+       11 | 2026-2  | ADM-105      | ADM-G1       |                      0 |                 0.00 |               0 |         0 |                 0 |                    
+       12 | 2026-2  | BD-101       | BD-G2        |                      0 |                 0.00 |               0 |         0 |                 0 |                    
+       13 | 2027-1  | BD-101       | BD-G1        |                      0 |                 0.00 |               0 |         0 |                 0 |                    
+(13 rows)
+
+=== 4.7a Estado inicial del grupo 6 en mv_indicadores_grupo_periodo ===
+ grupo_id | periodo | grupo_codigo | notas_completas | aprobados | notas_incompletas | promedio_nota_final | tasa_aprobacion_pct 
+----------+---------+--------------+-----------------+-----------+-------------------+---------------------+---------------------
+        6 | 2026-2  | BD-G1        |               3 |         2 |                 1 |                3.68 |               66.67
+(1 row)
+
+=== 4.7b Registrando calificación de prueba (matrícula 16, actividad 13, nota 4.00) ===
+CALL
+=== 4.7c ANTES de REFRESH (la vista materializada conserva la fotografía anterior) ===
+ grupo_id | periodo | grupo_codigo | notas_completas | aprobados | notas_incompletas | promedio_nota_final | tasa_aprobacion_pct 
+----------+---------+--------------+-----------------+-----------+-------------------+---------------------+---------------------
+        6 | 2026-2  | BD-G1        |               3 |         2 |                 1 |                3.68 |               66.67
+(1 row)
+
+=== 4.7d Ejecutando REFRESH MATERIALIZED VIEW ===
+REFRESH MATERIALIZED VIEW
+=== 4.7e DESPUÉS de REFRESH (ahora refleja 4 completas, 3 aprobados y 75.00%) ===
+ grupo_id | periodo | grupo_codigo | notas_completas | aprobados | notas_incompletas | promedio_nota_final | tasa_aprobacion_pct 
+----------+---------+--------------+-----------------+-----------+-------------------+---------------------+---------------------
+        6 | 2026-2  | BD-G1        |               4 |         3 |                 0 |                3.73 |               75.00
+(1 row)
+
+=== 4.8a Creación de índices y estadísticas (ANALYZE) ===
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+=== 4.8b Prueba de REFRESH MATERIALIZED VIEW CONCURRENTLY (habilitado por el índice UNIQUE) ===
+DELETE 1
+REFRESH MATERIALIZED VIEW
+=== 4.8c EXPLAIN ANALYZE con planificador por defecto (13 filas -> esperado Seq Scan) ===
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on mv_indicadores_grupo_periodo  (cost=0.00..1.20 rows=1 width=126) (actual time=0.005..0.005 rows=1 loops=1)
+   Filter: ((periodo_id = 3) AND (grupo_id = 6))
+   Rows Removed by Filter: 12
+   Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=7
+ Planning Time: 0.065 ms
+ Execution Time: 0.012 ms
+(8 rows)
+
+=== 4.8d EXPLAIN ANALYZE filtrando solo por período ===
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on mv_indicadores_grupo_periodo  (cost=0.00..1.16 rows=7 width=126) (actual time=0.004..0.006 rows=7 loops=1)
+   Filter: (periodo_id = 3)
+   Rows Removed by Filter: 6
+   Buffers: shared hit=1
+ Planning Time: 0.033 ms
+ Execution Time: 0.013 ms
+(6 rows)
+
+=== 4.8e Verificación de usabilidad del índice (forzando enable_seqscan = off solo en la transacción) ===
+BEGIN
+SET
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_mv_indicadores_grupo on mv_indicadores_grupo_periodo  (cost=0.14..8.15 rows=1 width=126) (actual time=0.007..0.008 rows=1 loops=1)
+   Index Cond: (grupo_id = 6)
+   Filter: (periodo_id = 3)
+   Buffers: shared hit=3
+ Planning Time: 0.033 ms
+ Execution Time: 0.014 ms
+(6 rows)
+
+ROLLBACK

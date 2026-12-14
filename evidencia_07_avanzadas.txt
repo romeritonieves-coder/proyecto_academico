@@ -1,0 +1,340 @@
+SET
+SET
+=== 3.1 Programa con más estudiantes activos (mostrando todos los empates) ===
+ programa_id |               programa               | estudiantes_activos 
+-------------+--------------------------------------+---------------------
+           1 | Ingeniería de Sistemas               |                   4
+           2 | Tecnología en Desarrollo de Software |                   4
+(2 rows)
+
+=== 3.2 Grupos con ocupación confirmada superior al promedio de su período ===
+ grupo_id | periodo |  curso  | grupo  | cupo | matriculas_confirmadas | promedio_periodo 
+----------+---------+---------+--------+------+------------------------+------------------
+        1 | 2025-1  | BD-101  | BD-G1  |    3 |                      3 |             2.50
+        3 | 2025-2  | BD-101  | BD-G1  |    4 |                      3 |             2.33
+        6 | 2026-2  | BD-101  | BD-G1  |    4 |                      4 |             1.71
+        8 | 2026-2  | MAT-103 | MAT-G1 |    5 |                      3 |             1.71
+        7 | 2026-2  | PRG-102 | PRG-G1 |    2 |                      2 |             1.71
+        9 | 2026-2  | ING-202 | ING-G1 |    3 |                      2 |             1.71
+(6 rows)
+
+=== 3.3 Estudiantes activos sin matrículas confirmadas en ningún período abierto ===
+ estudiante_id | documento |  estudiante   |               programa               
+---------------+-----------+---------------+--------------------------------------
+             4 | 1004      | Diego Duarte  | Ingeniería de Sistemas
+             9 | 1009      | Isabel Ibarra | Tecnología en Desarrollo de Software
+            11 | 1011      | Karen Kuri    | Administración de Empresas
+(3 rows)
+
+=== 3.4 Docentes que orientan grupos en todas las sedes con grupos abiertos ===
+ docente_id |    docente     | sedes_cubiertas 
+------------+----------------+-----------------
+          1 | Carlos Mendoza |               2
+(1 row)
+
+=== 3.5 Cursos ofertados en todos los períodos cerrados ===
+ curso_id | codigo  |              nombre              | periodos_cerrados_ofertados 
+----------+---------+----------------------------------+-----------------------------
+        1 | BD-101  | Bases de Datos I                 |                           2
+        2 | PRG-102 | Programación Orientada a Objetos |                           2
+(2 rows)
+
+=== 3.6 Estudiantes distintos con al menos una matrícula confirmada por período y programa ===
+ periodo |               programa               | estudiantes_distintos_confirmados 
+---------+--------------------------------------+-----------------------------------
+ 2025-1  | Ingeniería de Sistemas               |                                 2
+ 2025-1  | Tecnología en Desarrollo de Software |                                 2
+ 2025-2  | Administración de Empresas           |                                 1
+ 2025-2  | Ingeniería de Sistemas               |                                 3
+ 2025-2  | Tecnología en Desarrollo de Software |                                 3
+ 2026-2  | Administración de Empresas           |                                 1
+ 2026-2  | Ingeniería de Sistemas               |                                 3
+ 2026-2  | Tecnología en Desarrollo de Software |                                 3
+(8 rows)
+
+=== 3.7 Matrículas pendientes, confirmadas y canceladas por programa en columnas ===
+ programa_id |               programa               | pendientes | confirmadas | canceladas 
+-------------+--------------------------------------+------------+-------------+------------
+           1 | Ingeniería de Sistemas               |          0 |          12 |          0
+           2 | Tecnología en Desarrollo de Software |          1 |           9 |          1
+           3 | Administración de Empresas           |          1 |           3 |          1
+           4 | Diseño Digital                       |          0 |           0 |          0
+           5 | Contaduría Nocturna                  |          0 |           0 |          0
+(5 rows)
+
+=== 3.8 Porcentaje de ocupación y cupos disponibles por grupo ===
+ grupo_id | periodo |  curso  | grupo  | cupo | confirmadas | cupos_disponibles | porcentaje_ocupacion 
+----------+---------+---------+--------+------+-------------+-------------------+----------------------
+        1 | 2025-1  | BD-101  | BD-G1  |    3 |           3 |                 0 |               100.00
+        2 | 2025-1  | PRG-102 | PRG-G1 |    4 |           2 |                 2 |                50.00
+        3 | 2025-2  | BD-101  | BD-G1  |    4 |           3 |                 1 |                75.00
+        4 | 2025-2  | PRG-102 | PRG-G1 |    3 |           2 |                 1 |                66.67
+        5 | 2025-2  | MAT-103 | MAT-G1 |    4 |           2 |                 2 |                50.00
+        6 | 2026-2  | BD-101  | BD-G1  |    4 |           4 |                 0 |               100.00
+        7 | 2026-2  | PRG-102 | PRG-G1 |    2 |           2 |                 0 |               100.00
+        9 | 2026-2  | ING-202 | ING-G1 |    3 |           2 |                 1 |                66.67
+        8 | 2026-2  | MAT-103 | MAT-G1 |    5 |           3 |                 2 |                60.00
+       10 | 2026-2  | EST-201 | EST-G1 |    5 |           1 |                 4 |                20.00
+       11 | 2026-2  | ADM-105 | ADM-G1 |    4 |           0 |                 4 |                 0.00
+       12 | 2026-2  | BD-101  | BD-G2  |    5 |           0 |                 5 |                 0.00
+       13 | 2027-1  | BD-101  | BD-G1  |    5 |           0 |                 5 |                 0.00
+(13 rows)
+
+=== 3.9 Grupo con mayor porcentaje de ocupación en cada período (con empates) ===
+ periodo | grupo_id |  curso  | grupo  | cupo | confirmadas | porcentaje_ocupacion 
+---------+----------+---------+--------+------+-------------+----------------------
+ 2025-1  |        1 | BD-101  | BD-G1  |    3 |           3 |               100.00
+ 2025-2  |        3 | BD-101  | BD-G1  |    4 |           3 |                75.00
+ 2026-2  |        6 | BD-101  | BD-G1  |    4 |           4 |               100.00
+ 2026-2  |        7 | PRG-102 | PRG-G1 |    2 |           2 |               100.00
+ 2027-1  |       13 | BD-101  | BD-G1  |    5 |           0 |                 0.00
+(5 rows)
+
+=== 3.10 Nota final ponderada de cada matrícula confirmada según reglas ===
+ matricula_id | periodo |  curso  | grupo  |     estudiante     | suma_pesos_activos | actividades_activas | actividades_calificadas | nota_final 
+--------------+---------+---------+--------+--------------------+--------------------+---------------------+-------------------------+------------
+            1 | 2025-1  | BD-101  | BD-G1  | Ana Álvarez        |             100.00 |                   2 |                       2 |       4.50
+            2 | 2025-1  | BD-101  | BD-G1  | Bruno Benítez      |             100.00 |                   2 |                       2 |       4.50
+            3 | 2025-1  | BD-101  | BD-G1  | Felipe Fuentes     |             100.00 |                   2 |                       2 |       2.40
+            4 | 2025-1  | PRG-102 | PRG-G1 | Ana Álvarez        |             100.00 |                   2 |                       2 |       3.80
+            5 | 2025-1  | PRG-102 | PRG-G1 | Gabriela Gutiérrez |             100.00 |                   2 |                       2 |       2.50
+            6 | 2025-2  | BD-101  | BD-G1  | Camila Castro      |             100.00 |                   2 |                       2 |       4.20
+            7 | 2025-2  | BD-101  | BD-G1  | Gabriela Gutiérrez |             100.00 |                   2 |                       2 |       3.50
+            8 | 2025-2  | BD-101  | BD-G1  | Héctor Herrera     |             100.00 |                   2 |                       2 |       3.00
+           11 | 2025-2  | MAT-103 | MAT-G1 | Ana Álvarez        |             100.00 |                   2 |                       2 |       4.00
+           12 | 2025-2  | MAT-103 | MAT-G1 | Javier Jiménez     |             100.00 |                   2 |                       2 |       3.60
+            9 | 2025-2  | PRG-102 | PRG-G1 | Bruno Benítez      |             100.00 |                   2 |                       2 |       2.80
+           10 | 2025-2  | PRG-102 | PRG-G1 | Felipe Fuentes     |             100.00 |                   2 |                       2 |       2.90
+           13 | 2026-2  | BD-101  | BD-G1  | Ana Álvarez        |             100.00 |                   3 |                       3 |       4.35
+           14 | 2026-2  | BD-101  | BD-G1  | Bruno Benítez      |             100.00 |                   3 |                       3 |       4.35
+           15 | 2026-2  | BD-101  | BD-G1  | Camila Castro      |             100.00 |                   3 |                       3 |       2.35
+           16 | 2026-2  | BD-101  | BD-G1  | Felipe Fuentes     |             100.00 |                   3 |                       2 |           
+           26 | 2026-2  | EST-201 | EST-G1 | Javier Jiménez     |              50.00 |                   1 |                       1 |           
+           24 | 2026-2  | ING-202 | ING-G1 | Bruno Benítez      |               0.00 |                   0 |                       0 |           
+           25 | 2026-2  | ING-202 | ING-G1 | Camila Castro      |               0.00 |                   0 |                       0 |           
+           21 | 2026-2  | MAT-103 | MAT-G1 | Ana Álvarez        |             100.00 |                   2 |                       2 |       4.80
+           22 | 2026-2  | MAT-103 | MAT-G1 | Héctor Herrera     |             100.00 |                   2 |                       2 |       3.30
+           23 | 2026-2  | MAT-103 | MAT-G1 | Javier Jiménez     |             100.00 |                   2 |                       2 |       2.20
+           17 | 2026-2  | PRG-102 | PRG-G1 | Gabriela Gutiérrez |              70.00 |                   2 |                       2 |           
+           18 | 2026-2  | PRG-102 | PRG-G1 | Héctor Herrera     |              70.00 |                   2 |                       1 |           
+(24 rows)
+
+=== 3.11 Grupos cuyo promedio de notas finales completas es inferior al promedio de su período ===
+ periodo | grupo_id |  curso  | grupo  | notas_completas_grupo | promedio_grupo | promedio_periodo 
+---------+----------+---------+--------+-----------------------+----------------+------------------
+ 2025-1  |        2 | PRG-102 | PRG-G1 |                     2 |           3.15 |             3.54
+ 2025-2  |        4 | PRG-102 | PRG-G1 |                     2 |           2.85 |             3.43
+ 2026-2  |        8 | MAT-103 | MAT-G1 |                     3 |           3.43 |             3.56
+(3 rows)
+
+=== 3.12 Clasificación de cada matrícula confirmada según su nota final ===
+ matricula_id | periodo |  curso  | grupo  |     estudiante     | nota_final |      clasificacion       
+--------------+---------+---------+--------+--------------------+------------+--------------------------
+            1 | 2025-1  | BD-101  | BD-G1  | Ana Álvarez        |       4.50 | aprobada
+            2 | 2025-1  | BD-101  | BD-G1  | Bruno Benítez      |       4.50 | aprobada
+            3 | 2025-1  | BD-101  | BD-G1  | Felipe Fuentes     |       2.40 | reprobada
+            4 | 2025-1  | PRG-102 | PRG-G1 | Ana Álvarez        |       3.80 | aprobada
+            5 | 2025-1  | PRG-102 | PRG-G1 | Gabriela Gutiérrez |       2.50 | reprobada
+            6 | 2025-2  | BD-101  | BD-G1  | Camila Castro      |       4.20 | aprobada
+            7 | 2025-2  | BD-101  | BD-G1  | Gabriela Gutiérrez |       3.50 | aprobada
+            8 | 2025-2  | BD-101  | BD-G1  | Héctor Herrera     |       3.00 | aprobada
+           11 | 2025-2  | MAT-103 | MAT-G1 | Ana Álvarez        |       4.00 | aprobada
+           12 | 2025-2  | MAT-103 | MAT-G1 | Javier Jiménez     |       3.60 | aprobada
+            9 | 2025-2  | PRG-102 | PRG-G1 | Bruno Benítez      |       2.80 | reprobada
+           10 | 2025-2  | PRG-102 | PRG-G1 | Felipe Fuentes     |       2.90 | reprobada
+           13 | 2026-2  | BD-101  | BD-G1  | Ana Álvarez        |       4.35 | aprobada
+           14 | 2026-2  | BD-101  | BD-G1  | Bruno Benítez      |       4.35 | aprobada
+           15 | 2026-2  | BD-101  | BD-G1  | Camila Castro      |       2.35 | reprobada
+           16 | 2026-2  | BD-101  | BD-G1  | Felipe Fuentes     |            | sin información completa
+           26 | 2026-2  | EST-201 | EST-G1 | Javier Jiménez     |            | sin información completa
+           24 | 2026-2  | ING-202 | ING-G1 | Bruno Benítez      |            | sin información completa
+           25 | 2026-2  | ING-202 | ING-G1 | Camila Castro      |            | sin información completa
+           21 | 2026-2  | MAT-103 | MAT-G1 | Ana Álvarez        |       4.80 | aprobada
+           22 | 2026-2  | MAT-103 | MAT-G1 | Héctor Herrera     |       3.30 | aprobada
+           23 | 2026-2  | MAT-103 | MAT-G1 | Javier Jiménez     |       2.20 | reprobada
+           17 | 2026-2  | PRG-102 | PRG-G1 | Gabriela Gutiérrez |            | sin información completa
+           18 | 2026-2  | PRG-102 | PRG-G1 | Héctor Herrera     |            | sin información completa
+(24 rows)
+
+=== 3.13 Ranking de estudiantes por nota final dentro de cada grupo (con empates, sin incompletas) ===
+ periodo | grupo_id |  curso  | grupo  |     estudiante     | nota_final | puesto_grupo 
+---------+----------+---------+--------+--------------------+------------+--------------
+ 2025-1  |        1 | BD-101  | BD-G1  | Ana Álvarez        |       4.50 |            1
+ 2025-1  |        1 | BD-101  | BD-G1  | Bruno Benítez      |       4.50 |            1
+ 2025-1  |        1 | BD-101  | BD-G1  | Felipe Fuentes     |       2.40 |            3
+ 2025-1  |        2 | PRG-102 | PRG-G1 | Ana Álvarez        |       3.80 |            1
+ 2025-1  |        2 | PRG-102 | PRG-G1 | Gabriela Gutiérrez |       2.50 |            2
+ 2025-2  |        3 | BD-101  | BD-G1  | Camila Castro      |       4.20 |            1
+ 2025-2  |        3 | BD-101  | BD-G1  | Gabriela Gutiérrez |       3.50 |            2
+ 2025-2  |        3 | BD-101  | BD-G1  | Héctor Herrera     |       3.00 |            3
+ 2025-2  |        4 | PRG-102 | PRG-G1 | Felipe Fuentes     |       2.90 |            1
+ 2025-2  |        4 | PRG-102 | PRG-G1 | Bruno Benítez      |       2.80 |            2
+ 2025-2  |        5 | MAT-103 | MAT-G1 | Ana Álvarez        |       4.00 |            1
+ 2025-2  |        5 | MAT-103 | MAT-G1 | Javier Jiménez     |       3.60 |            2
+ 2026-2  |        6 | BD-101  | BD-G1  | Ana Álvarez        |       4.35 |            1
+ 2026-2  |        6 | BD-101  | BD-G1  | Bruno Benítez      |       4.35 |            1
+ 2026-2  |        6 | BD-101  | BD-G1  | Camila Castro      |       2.35 |            3
+ 2026-2  |        8 | MAT-103 | MAT-G1 | Ana Álvarez        |       4.80 |            1
+ 2026-2  |        8 | MAT-103 | MAT-G1 | Héctor Herrera     |       3.30 |            2
+ 2026-2  |        8 | MAT-103 | MAT-G1 | Javier Jiménez     |       2.20 |            3
+(18 rows)
+
+=== 3.14 Nota final completa de cada estudiante y diferencia frente al promedio del grupo ===
+ periodo | grupo_id |  curso  | grupo  |     estudiante     | nota_final | promedio_grupo | diferencia_vs_promedio 
+---------+----------+---------+--------+--------------------+------------+----------------+------------------------
+ 2025-1  |        1 | BD-101  | BD-G1  | Ana Álvarez        |       4.50 |           3.80 |                   0.70
+ 2025-1  |        1 | BD-101  | BD-G1  | Bruno Benítez      |       4.50 |           3.80 |                   0.70
+ 2025-1  |        1 | BD-101  | BD-G1  | Felipe Fuentes     |       2.40 |           3.80 |                  -1.40
+ 2025-1  |        2 | PRG-102 | PRG-G1 | Ana Álvarez        |       3.80 |           3.15 |                   0.65
+ 2025-1  |        2 | PRG-102 | PRG-G1 | Gabriela Gutiérrez |       2.50 |           3.15 |                  -0.65
+ 2025-2  |        3 | BD-101  | BD-G1  | Camila Castro      |       4.20 |           3.57 |                   0.63
+ 2025-2  |        3 | BD-101  | BD-G1  | Gabriela Gutiérrez |       3.50 |           3.57 |                  -0.07
+ 2025-2  |        3 | BD-101  | BD-G1  | Héctor Herrera     |       3.00 |           3.57 |                  -0.57
+ 2025-2  |        4 | PRG-102 | PRG-G1 | Felipe Fuentes     |       2.90 |           2.85 |                   0.05
+ 2025-2  |        4 | PRG-102 | PRG-G1 | Bruno Benítez      |       2.80 |           2.85 |                  -0.05
+ 2025-2  |        5 | MAT-103 | MAT-G1 | Ana Álvarez        |       4.00 |           3.80 |                   0.20
+ 2025-2  |        5 | MAT-103 | MAT-G1 | Javier Jiménez     |       3.60 |           3.80 |                  -0.20
+ 2026-2  |        6 | BD-101  | BD-G1  | Ana Álvarez        |       4.35 |           3.68 |                   0.67
+ 2026-2  |        6 | BD-101  | BD-G1  | Bruno Benítez      |       4.35 |           3.68 |                   0.67
+ 2026-2  |        6 | BD-101  | BD-G1  | Camila Castro      |       2.35 |           3.68 |                  -1.33
+ 2026-2  |        8 | MAT-103 | MAT-G1 | Ana Álvarez        |       4.80 |           3.43 |                   1.37
+ 2026-2  |        8 | MAT-103 | MAT-G1 | Héctor Herrera     |       3.30 |           3.43 |                  -0.13
+ 2026-2  |        8 | MAT-103 | MAT-G1 | Javier Jiménez     |       2.20 |           3.43 |                  -1.23
+(18 rows)
+
+=== 3.15 Acumulado de matrículas confirmadas por grupo y fecha (agrupando misma fecha primero) ===
+ grupo_id | periodo |  curso  | grupo  | fecha_dia  | matriculas_dia | acumulado_confirmadas 
+----------+---------+---------+--------+------------+----------------+-----------------------
+        1 | 2025-1  | BD-101  | BD-G1  | 2025-01-22 |              2 |                     2
+        1 | 2025-1  | BD-101  | BD-G1  | 2025-01-23 |              1 |                     3
+        2 | 2025-1  | PRG-102 | PRG-G1 | 2025-01-24 |              2 |                     2
+        3 | 2025-2  | BD-101  | BD-G1  | 2025-07-22 |              2 |                     2
+        3 | 2025-2  | BD-101  | BD-G1  | 2025-07-23 |              1 |                     3
+        4 | 2025-2  | PRG-102 | PRG-G1 | 2025-07-24 |              1 |                     1
+        4 | 2025-2  | PRG-102 | PRG-G1 | 2025-07-25 |              1 |                     2
+        5 | 2025-2  | MAT-103 | MAT-G1 | 2025-07-25 |              1 |                     1
+        5 | 2025-2  | MAT-103 | MAT-G1 | 2025-07-26 |              1 |                     2
+        6 | 2026-2  | BD-101  | BD-G1  | 2026-08-05 |              2 |                     2
+        6 | 2026-2  | BD-101  | BD-G1  | 2026-08-06 |              1 |                     3
+        6 | 2026-2  | BD-101  | BD-G1  | 2026-08-08 |              1 |                     4
+        7 | 2026-2  | PRG-102 | PRG-G1 | 2026-08-05 |              1 |                     1
+        7 | 2026-2  | PRG-102 | PRG-G1 | 2026-08-06 |              1 |                     2
+        8 | 2026-2  | MAT-103 | MAT-G1 | 2026-08-06 |              1 |                     1
+        8 | 2026-2  | MAT-103 | MAT-G1 | 2026-08-07 |              1 |                     2
+        8 | 2026-2  | MAT-103 | MAT-G1 | 2026-08-09 |              1 |                     3
+        9 | 2026-2  | ING-202 | ING-G1 | 2026-08-07 |              1 |                     1
+        9 | 2026-2  | ING-202 | ING-G1 | 2026-08-08 |              1 |                     2
+       10 | 2026-2  | EST-201 | EST-G1 | 2026-08-08 |              1 |                     1
+(20 rows)
+
+=== 3.16 Pares de estudiantes distintos del mismo programa con matrícula confirmada en el mismo grupo ===
+ periodo | grupo_id |  curso  | grupo  |               programa               |    estudiante_1    |  estudiante_2  
+---------+----------+---------+--------+--------------------------------------+--------------------+----------------
+ 2025-1  |        1 | BD-101  | BD-G1  | Ingeniería de Sistemas               | Ana Álvarez        | Bruno Benítez
+ 2025-2  |        3 | BD-101  | BD-G1  | Tecnología en Desarrollo de Software | Gabriela Gutiérrez | Héctor Herrera
+ 2026-2  |        6 | BD-101  | BD-G1  | Ingeniería de Sistemas               | Ana Álvarez        | Bruno Benítez
+ 2026-2  |        6 | BD-101  | BD-G1  | Ingeniería de Sistemas               | Ana Álvarez        | Camila Castro
+ 2026-2  |        6 | BD-101  | BD-G1  | Ingeniería de Sistemas               | Bruno Benítez      | Camila Castro
+ 2026-2  |        7 | PRG-102 | PRG-G1 | Tecnología en Desarrollo de Software | Gabriela Gutiérrez | Héctor Herrera
+ 2026-2  |        9 | ING-202 | ING-G1 | Ingeniería de Sistemas               | Bruno Benítez      | Camila Castro
+(7 rows)
+
+=== 3.17 Docentes con más grupos que el promedio por docente activo en un período (incluye docentes sin grupos) ===
+ docente_id |    docente     | cantidad_grupos | promedio_docentes_activos 
+------------+----------------+-----------------+---------------------------
+          1 | Carlos Mendoza |               2 |                      1.25
+          2 | Laura Gómez    |               2 |                      1.25
+(2 rows)
+
+=== 3.18 CTE de estudiantes activos por programa y selección de los que superan el promedio general ===
+ programa_id |               programa               | estudiantes_activos | promedio_general 
+-------------+--------------------------------------+---------------------+------------------
+           1 | Ingeniería de Sistemas               |                   4 |             2.00
+           2 | Tecnología en Desarrollo de Software |                   4 |             2.00
+(2 rows)
+
+=== 3.19 CTE independientes para consolidar estudiantes, cursos y grupos por programa sin multiplicar filas ===
+ programa_id |               programa               | total_estudiantes | total_cursos | total_grupos 
+-------------+--------------------------------------+-------------------+--------------+--------------
+           1 | Ingeniería de Sistemas               |                 5 |            5 |           11
+           2 | Tecnología en Desarrollo de Software |                 4 |            4 |           10
+           3 | Administración de Empresas           |                 2 |            3 |            4
+           4 | Diseño Digital                       |                 0 |            1 |            0
+           5 | Contaduría Nocturna                  |                 0 |            0 |            0
+(5 rows)
+
+=== 3.20 Grupos cuyas actividades activas no suman 100% (incluidos grupos sin actividades activas) ===
+ grupo_id | periodo |  curso  | grupo  |  estado   | actividades_activas | suma_pesos_activos 
+----------+---------+---------+--------+-----------+---------------------+--------------------
+        7 | 2026-2  | PRG-102 | PRG-G1 | abierto   |                   2 |              70.00
+        9 | 2026-2  | ING-202 | ING-G1 | abierto   |                   0 |               0.00
+       10 | 2026-2  | EST-201 | EST-G1 | abierto   |                   1 |              50.00
+       11 | 2026-2  | ADM-105 | ADM-G1 | abierto   |                   0 |               0.00
+       12 | 2026-2  | BD-101  | BD-G2  | cancelado |                   0 |               0.00
+       13 | 2027-1  | BD-101  | BD-G1  | abierto   |                   0 |               0.00
+(6 rows)
+
+=== 3.21 Calificación registrada más recientemente por cada grupo (con empates) ===
+ periodo | grupo_id |  curso  | grupo  | calificacion_id |     estudiante     |   actividad    | nota |     fecha_registro     
+---------+----------+---------+--------+-----------------+--------------------+----------------+------+------------------------
+ 2025-1  |        1 | BD-101  | BD-G1  |               6 | Felipe Fuentes     | Proyecto Final | 2.40 | 2025-06-01 18:10:00-05
+ 2025-1  |        2 | PRG-102 | PRG-G1 |              10 | Gabriela Gutiérrez | Examen Final   | 2.50 | 2025-06-03 17:10:00-05
+ 2025-2  |        3 | BD-101  | BD-G1  |              16 | Héctor Herrera     | Proyecto Final | 3.00 | 2025-11-30 16:10:00-05
+ 2025-2  |        4 | PRG-102 | PRG-G1 |              20 | Felipe Fuentes     | Examen Final   | 2.90 | 2025-12-01 15:15:00-05
+ 2025-2  |        5 | MAT-103 | MAT-G1 |              24 | Javier Jiménez     | Examen Final   | 3.60 | 2025-12-02 14:20:00-05
+ 2026-2  |        6 | BD-101  | BD-G1  |              27 | Ana Álvarez        | Examen Final   | 4.50 | 2026-11-20 18:00:00-05
+ 2026-2  |        6 | BD-101  | BD-G1  |              30 | Bruno Benítez      | Examen Final   | 4.50 | 2026-11-20 18:00:00-05
+ 2026-2  |        7 | PRG-102 | PRG-G1 |              37 | Gabriela Gutiérrez | Proyecto       | 4.50 | 2026-11-06 16:00:00-05
+ 2026-2  |        8 | MAT-103 | MAT-G1 |              44 | Javier Jiménez     | Examen Final   | 2.40 | 2026-11-23 19:10:00-05
+ 2026-2  |       10 | EST-201 | EST-G1 |              45 | Javier Jiménez     | Taller 1       | 4.00 | 2026-10-01 11:00:00-05
+(10 rows)
+
+=== 3.22 Matrículas confirmadas a las que les falta al menos una calificación de actividad activa ===
+ matricula_id | periodo |  curso  | grupo  |   estudiante   | cantidad_faltantes | actividades_faltantes 
+--------------+---------+---------+--------+----------------+--------------------+-----------------------
+           16 | 2026-2  | BD-101  | BD-G1  | Felipe Fuentes |                  1 | Examen Final (40.00%)
+           18 | 2026-2  | PRG-102 | PRG-G1 | Héctor Herrera |                  1 | Proyecto (40.00%)
+(2 rows)
+
+=== 3.23 Informe académico consolidado por grupo (confirmados, completas, aprobados, reprobados, incompletas, tasa) ===
+ grupo_id | periodo |  curso  | grupo  | estudiantes_confirmados | notas_completas | aprobados | reprobados | notas_incompletas | tasa_aprobacion_pct 
+----------+---------+---------+--------+-------------------------+-----------------+-----------+------------+-------------------+---------------------
+        1 | 2025-1  | BD-101  | BD-G1  |                       3 |               3 |         2 |          1 |                 0 |               66.67
+        2 | 2025-1  | PRG-102 | PRG-G1 |                       2 |               2 |         1 |          1 |                 0 |               50.00
+        3 | 2025-2  | BD-101  | BD-G1  |                       3 |               3 |         3 |          0 |                 0 |              100.00
+        4 | 2025-2  | PRG-102 | PRG-G1 |                       2 |               2 |         0 |          2 |                 0 |                0.00
+        5 | 2025-2  | MAT-103 | MAT-G1 |                       2 |               2 |         2 |          0 |                 0 |              100.00
+        6 | 2026-2  | BD-101  | BD-G1  |                       4 |               3 |         2 |          1 |                 1 |               66.67
+        7 | 2026-2  | PRG-102 | PRG-G1 |                       2 |               0 |         0 |          0 |                 2 |                    
+        8 | 2026-2  | MAT-103 | MAT-G1 |                       3 |               3 |         2 |          1 |                 0 |               66.67
+        9 | 2026-2  | ING-202 | ING-G1 |                       2 |               0 |         0 |          0 |                 2 |                    
+       10 | 2026-2  | EST-201 | EST-G1 |                       1 |               0 |         0 |          0 |                 1 |                    
+       11 | 2026-2  | ADM-105 | ADM-G1 |                       0 |               0 |         0 |          0 |                 0 |                    
+       12 | 2026-2  | BD-101  | BD-G2  |                       0 |               0 |         0 |          0 |                 0 |                    
+       13 | 2027-1  | BD-101  | BD-G1  |                       0 |               0 |         0 |          0 |                 0 |                    
+(13 rows)
+
+=== 3.24 Comparativa de tasa de aprobación por curso entre dos períodos (2025-1 vs 2025-2) ===
+ curso_id | codigo  |              curso               | tasa_2025_1_pct | tasa_2025_2_pct | diferencia_pp |  estado_comparacion   
+----------+---------+----------------------------------+-----------------+-----------------+---------------+-----------------------
+        6 | ADM-105 | Gestión de Proyectos             |                 |                 |               | Sin datos comparables
+        1 | BD-101  | Bases de Datos I                 |           66.67 |          100.00 |         33.33 | Comparable
+        4 | EST-201 | Estadística Aplicada             |                 |                 |               | Sin datos comparables
+        8 | IA-401  | Inteligencia Artificial          |                 |                 |               | Sin datos comparables
+        5 | ING-202 | Arquitectura de Software         |                 |                 |               | Sin datos comparables
+        3 | MAT-103 | Cálculo Diferencial              |                 |          100.00 |               | Sin datos comparables
+        2 | PRG-102 | Programación Orientada a Objetos |           50.00 |            0.00 |        -50.00 | Comparable
+        7 | UX-301  | Diseño de Interfaces             |                 |                 |               | Sin datos comparables
+(8 rows)
+
+=== 3.25 Vista consolidada por programa (estudiantes activos, cursos asociados, grupos ofertados) ===
+CREATE VIEW
+ programa_id |               programa               |  estado  | estudiantes_activos | cursos_asociados | grupos_ofertados 
+-------------+--------------------------------------+----------+---------------------+------------------+------------------
+           1 | Ingeniería de Sistemas               | activo   |                   4 |                5 |               11
+           2 | Tecnología en Desarrollo de Software | activo   |                   4 |                4 |               10
+           3 | Administración de Empresas           | activo   |                   2 |                3 |                4
+           4 | Diseño Digital                       | activo   |                   0 |                1 |                0
+           5 | Contaduría Nocturna                  | inactivo |                   0 |                0 |                0
+(5 rows)
+

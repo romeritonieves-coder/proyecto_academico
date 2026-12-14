@@ -1,0 +1,183 @@
+SET
+SET
+=== PRUEBAS BLOQUE 6: FUNCIONES ALMACENADAS ===
+--- 6.1 fn_estudiantes_activos_programa (Prog 1=4, Prog 4=0) ---
+ activos_prog_1 | activos_prog_4 
+----------------+----------------
+              4 |              0
+(1 row)
+
+--- 6.2 fn_cupos_disponibles_grupo (G6=0, G9=1, G999=NULL) ---
+ disp_grupo_6 | disp_grupo_9 | disp_inexistente 
+--------------+--------------+------------------
+            0 |            1 |                 
+(1 row)
+
+--- 6.3 fn_tiene_matricula_confirmada (Est 1 G6=t, Est 9 G7=f) ---
+ est1_en_g6 | est9_en_g7_pendiente 
+------------+----------------------
+ t          | f
+(1 row)
+
+--- 6.4 fn_nombre_completo_docente (Doc 1, NULL) ---
+   docente_1    | sin_docente 
+----------------+-------------
+ Carlos Mendoza | 
+(1 row)
+
+--- 6.5 y 6.8 fn_nota_final_matricula + fn_clasificar_nota_final ---
+ matricula_id | nota_final |      clasificacion       
+--------------+------------+--------------------------
+           13 |       4.35 | aprobada
+           15 |       2.35 | reprobada
+           16 |            | sin información completa
+           17 |            | sin información completa
+(4 rows)
+
+--- 6.6 fn_grupos_periodo_ocupacion (Período 3: 2026-2) ---
+ grupo_id | codigo_grupo | curso_codigo |           curso_nombre           | docente_nombre | cupo | matriculas_confirmadas | cupos_disponibles | porcentaje_ocupacion |  estado   
+----------+--------------+--------------+----------------------------------+----------------+------+------------------------+-------------------+----------------------+-----------
+       11 | ADM-G1       | ADM-105      | Gestión de Proyectos             | Andrés Rojas   |    4 |                      0 |                 4 |                 0.00 | abierto
+        6 | BD-G1        | BD-101       | Bases de Datos I                 | Carlos Mendoza |    4 |                      4 |                 0 |               100.00 | abierto
+       12 | BD-G2        | BD-101       | Bases de Datos I                 |                |    5 |                      0 |                 5 |                 0.00 | cancelado
+       10 | EST-G1       | EST-201      | Estadística Aplicada             |                |    5 |                      1 |                 4 |                20.00 | abierto
+        9 | ING-G1       | ING-202      | Arquitectura de Software         | Laura Gómez    |    3 |                      2 |                 1 |                66.67 | abierto
+        8 | MAT-G1       | MAT-103      | Cálculo Diferencial              | Laura Gómez    |    5 |                      3 |                 2 |                60.00 | abierto
+        7 | PRG-G1       | PRG-102      | Programación Orientada a Objetos | Carlos Mendoza |    2 |                      2 |                 0 |               100.00 | abierto
+(7 rows)
+
+--- 6.7 fn_estudiantes_notas_grupo (Grupo 6: 2026-2 BD-G1) ---
+ matricula_id | estudiante_id | documento | nombre_completo | nota_final 
+--------------+---------------+-----------+-----------------+------------
+           13 |             1 | 1001      | Ana Álvarez     |       4.35
+           14 |             2 | 1002      | Bruno Benítez   |       4.35
+           15 |             3 | 1003      | Camila Castro   |       2.35
+           16 |             6 | 1006      | Felipe Fuentes  |           
+(4 rows)
+
+=== PRUEBAS BLOQUES 5 Y 7: PROCEDIMIENTOS, TRIGGERS Y AUDITORÍA ===
+BEGIN
+NOTICE:  --- [5.1] sp_registrar_estudiante (válido, duplicado y FK inválida) ---
+NOTICE:  Estudiante registrado exitosamente con id 14.
+NOTICE:  OK [5.1 duplicado rechazado]: Ya existe un estudiante registrado con el documento 1001.
+NOTICE:  OK [5.1 FK rechazada]: El programa con id 999 no existe.
+NOTICE:  --- [5.2] sp_registrar_docente (válido y duplicado) ---
+NOTICE:  Docente registrado exitosamente con id 8.
+NOTICE:  OK [5.2 duplicado rechazado]: Ya existe un docente registrado con el documento DOC001.
+NOTICE:  --- [5.3] sp_crear_grupo (válido y cupo inválido) ---
+NOTICE:  Grupo UX-G1 creado exitosamente con id 16.
+NOTICE:  OK [5.3 cupo<=0 rechazado]: El cupo del grupo debe ser un entero positivo (recibido: 0).
+NOTICE:  --- [5.4 / 7.3 / 7.4 / 7.5 / 7.6] sp_confirmar_matricula + triggers ---
+NOTICE:  Matrícula 37 creada y confirmada (estudiante 4, grupo 9).
+NOTICE:  Matrícula 27 reactivada/confirmada desde estado cancelada (estudiante 11, grupo 10).
+NOTICE:  OK [7.3 estudiante inactivo rechazado]: El estudiante 5 no está activo (estado: inactivo).
+NOTICE:  OK [7.4 período no abierto rechazado]: El período del grupo 13 no está abierto (estado: planificado).
+NOTICE:  OK [7.5 curso ajeno al programa rechazado]: El curso (id 4) del grupo 10 no pertenece al programa (id 1) del estudiante 4.
+NOTICE:  OK [7.6 cupo agotado rechazado]: No hay cupos disponibles en el grupo 6 (cupo: 4, confirmadas: 4).
+NOTICE:  --- [5.5 / 7.2] sp_cancelar_matricula (conserva historial y audita) ---
+NOTICE:  Matrícula 26 cancelada (estado anterior: confirmada). Historial conservado.
+NOTICE:  --- [5.6 / 7.8] sp_asignar_docente_grupo (activo OK, inactivo rechazado) ---
+NOTICE:  Docente 4 asignado correctamente al grupo 10.
+NOTICE:  OK [7.8 docente inactivo rechazado]: El docente 5 no está activo (estado: inactivo).
+NOTICE:  --- [5.7 / 7.7] sp_modificar_cupo_grupo (válido y por debajo de confirmadas) ---
+NOTICE:  Cupo del grupo 6 actualizado de 4 a 5 (ocupación actual: 4).
+NOTICE:  OK [7.7 reducción bajo ocupación rechazada]: No se puede cambiar el cupo del grupo 6 a 3: tiene 4 matrículas confirmadas.
+NOTICE:  --- [5.8] sp_asociar_curso_programa (válido y duplicado) ---
+NOTICE:  Curso 8 asociado correctamente al programa 4.
+NOTICE:  OK [5.8 asociación duplicada rechazada]: El curso 1 ya está asociado al programa 1.
+NOTICE:  --- [5.9 / 7.14] sp_registrar_actividad (completa 100% y rechaza >100%) ---
+NOTICE:  Actividad 22 (Taller Final) registrada en grupo 7. Peso acumulado: 100.00 %.
+NOTICE:  OK [7.14 peso > 100% rechazado]: La actividad excede el 100% en el grupo 7 (actual: 100.00 %, nuevo: 5.00 %, total: 105.00 %).
+NOTICE:  --- [5.10 / 7.11 / 7.12 / 7.13] sp_registrar_calificacion + triggers ---
+NOTICE:  Calificación registrada/actualizada: matrícula 16, actividad 13, nota 4.00.
+NOTICE:  Calificación registrada/actualizada: matrícula 16, actividad 13, nota 4.40.
+NOTICE:  OK [7.11 nota fuera de rango rechazada]: La nota debe estar entre 0.00 y 5.00 (recibida: 5.50).
+NOTICE:  OK [7.12 actividad de otro grupo rechazada]: La actividad 16 (grupo 8) no corresponde al grupo 6 de la matrícula 13.
+NOTICE:  --- [5.11 y 5.12] Procedimientos informativos con RAISE NOTICE ---
+NOTICE:  Grupo BD-G1 (id 6): cupo total = 5, matrículas confirmadas = 4, cupos disponibles = 1.
+NOTICE:  Matrícula 13: nota final = 4.35 (aprobada).
+NOTICE:  Matrícula 18 (estado: confirmada): sin información completa (pesos incompletos o calificaciones faltantes).
+NOTICE:  --- [5.13 / 7.15] sp_cerrar_grupo (completo OK, incompleto rechazado) ---
+NOTICE:  Grupo 8 cerrado exitosamente.
+NOTICE:  OK [5.13 cierre grupo sin pesos 100% rechazado]: No se puede cerrar el grupo 9: las actividades activas suman 0.00 % (se requiere exactamente 100%).
+NOTICE:  --- [5.14 / 7.1] sp_actualizar_contacto_estudiante + auditoría ---
+NOTICE:  Datos de contacto del estudiante 4 actualizados y auditados.
+NOTICE:  --- [5.15] sp_registrar_matricula_con_excepciones ---
+NOTICE:  OK [5.15 unique_violation capturado]: Duplicidad detectada (SQLSTATE 23505): el estudiante 1 ya tiene una matrícula en el grupo 6.
+NOTICE:  OK [5.15 foreign_key_violation capturado]: Referencia inválida (SQLSTATE 23503): verifique que el estudiante 9999 y el grupo 6 existan.
+NOTICE:  Error inesperado al registrar matrícula (SQLSTATE 23514): new row for relation "matriculas" violates check constraint "ck_matriculas_estado"
+NOTICE:  OK [5.15 error inesperado NO ocultado]: new row for relation "matriculas" violates check constraint "ck_matriculas_estado"
+NOTICE:  --- [7.9 y 7.10] Protección contra borrado de estudiante/curso con dependencias ---
+NOTICE:  OK [7.9 borrado de estudiante con matrículas impedido]: No se puede eliminar el estudiante 1: tiene matrículas asociadas.
+NOTICE:  OK [7.10 borrado de curso con grupos impedido]: No se puede eliminar el curso 1: tiene grupos asociados.
+NOTICE:  Total registros en academico.auditoria durante la prueba: 11 (6 iniciales + nuevos eventos).
+DO
+--- Muestra de registros generados en academico.auditoria durante las pruebas ---
+ id |     tabla      | operacion | registro_id |                                                                            valor_anterior                                                                             |                                                                             valor_nuevo                                                                              |  usuario   
+----+----------------+-----------+-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------
+ 21 | estudiantes    | UPDATE    |           4 | {"correo": "diego.duarte@est.edu.co", "estado": "activo", "nombres": "Diego", "telefono": "3001110004", "apellidos": "Duarte", "documento": "1004", "programa_id": 1} | {"correo": "diego.nuevo@est.edu.co", "estado": "activo", "nombres": "Diego", "telefono": "3109998888", "apellidos": "Duarte", "documento": "1004", "programa_id": 1} | bkseducate
+ 20 | grupos         | UPDATE    |           8 | {"codigo": "MAT-G1", "estado": "abierto"}                                                                                                                             | {"codigo": "MAT-G1", "estado": "cerrado"}                                                                                                                            | bkseducate
+ 19 | calificaciones | UPDATE    |          52 | {"nota": 4.00, "actividad_id": 13, "matricula_id": 16}                                                                                                                | {"nota": 4.40, "actividad_id": 13, "matricula_id": 16}                                                                                                               | bkseducate
+ 18 | matriculas     | UPDATE    |          26 | {"estado": "confirmada", "grupo_id": 10, "estudiante_id": 10}                                                                                                         | {"estado": "cancelada", "grupo_id": 10, "estudiante_id": 10}                                                                                                         | bkseducate
+ 17 | matriculas     | UPDATE    |          27 | {"estado": "cancelada", "grupo_id": 10, "estudiante_id": 11}                                                                                                          | {"estado": "confirmada", "grupo_id": 10, "estudiante_id": 11}                                                                                                        | bkseducate
+  6 | grupos         | UPDATE    |          12 | {"codigo": "BD-G2", "estado": "abierto"}                                                                                                                              | {"codigo": "BD-G2", "estado": "cancelado"}                                                                                                                           | bkseducate
+(6 rows)
+
+ROLLBACK
+=== PARTE C: SEGURIDAD, ROLES, GRANT/REVOKE Y AUDITORÍA DE PRIVILEGIOS ===
+DO
+NOTICE:  role "usr_analista" has already been granted membership in role "rol_consulta_academico" by role "bkseducate"
+GRANT ROLE
+GRANT ROLE
+NOTICE:  role "usr_coordinador" has already been granted membership in role "rol_operador_academico" by role "bkseducate"
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+REVOKE
+REVOKE
+--- Auditoría de privilegios por rol (information_schema.role_table_grants) ---
+          rol           |            objeto            |      privilegios       
+------------------------+------------------------------+------------------------
+ rol_consulta_academico | actividades                  | SELECT
+ rol_consulta_academico | auditoria                    | SELECT
+ rol_consulta_academico | calificaciones               | SELECT
+ rol_consulta_academico | cursos                       | SELECT
+ rol_consulta_academico | docentes                     | SELECT
+ rol_consulta_academico | estudiantes                  | SELECT
+ rol_consulta_academico | grupos                       | SELECT
+ rol_consulta_academico | matriculas                   | SELECT
+ rol_consulta_academico | periodos                     | SELECT
+ rol_consulta_academico | programa_cursos              | SELECT
+ rol_consulta_academico | programas                    | SELECT
+ rol_consulta_academico | sedes                        | SELECT
+ rol_consulta_academico | vw_consolidado_programas     | SELECT
+ rol_consulta_academico | vw_estudiantes_programas     | SELECT
+ rol_consulta_academico | vw_grupos_cupos              | SELECT
+ rol_consulta_academico | vw_grupos_detalle            | SELECT
+ rol_consulta_academico | vw_grupos_pesos_actividades  | SELECT
+ rol_consulta_academico | vw_notas_finales_confirmadas | SELECT
+ rol_operador_academico | actividades                  | INSERT, SELECT, UPDATE
+ rol_operador_academico | auditoria                    | INSERT, SELECT
+ rol_operador_academico | calificaciones               | INSERT, SELECT, UPDATE
+ rol_operador_academico | cursos                       | INSERT, SELECT, UPDATE
+ rol_operador_academico | docentes                     | INSERT, SELECT, UPDATE
+ rol_operador_academico | estudiantes                  | INSERT, SELECT, UPDATE
+ rol_operador_academico | grupos                       | INSERT, SELECT, UPDATE
+ rol_operador_academico | matriculas                   | INSERT, SELECT, UPDATE
+ rol_operador_academico | periodos                     | INSERT, SELECT, UPDATE
+ rol_operador_academico | programa_cursos              | INSERT, SELECT, UPDATE
+ rol_operador_academico | programas                    | INSERT, SELECT, UPDATE
+ rol_operador_academico | sedes                        | INSERT, SELECT, UPDATE
+ rol_operador_academico | vw_consolidado_programas     | INSERT, SELECT, UPDATE
+ rol_operador_academico | vw_estudiantes_programas     | INSERT, SELECT, UPDATE
+ rol_operador_academico | vw_grupos_cupos              | INSERT, SELECT, UPDATE
+ rol_operador_academico | vw_grupos_detalle            | INSERT, SELECT, UPDATE
+ rol_operador_academico | vw_grupos_pesos_actividades  | INSERT, SELECT, UPDATE
+ rol_operador_academico | vw_notas_finales_confirmadas | INSERT, SELECT, UPDATE
+(36 rows)
+

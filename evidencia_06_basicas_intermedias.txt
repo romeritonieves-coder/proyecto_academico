@@ -1,0 +1,400 @@
+SET
+SET
+=== 1.1 Todos los registros de estudiantes ===
+ id | documento | nombres  | apellidos |          correo           |  telefono  |  estado  | fecha_registro | programa_id 
+----+-----------+----------+-----------+---------------------------+------------+----------+----------------+-------------
+  1 | 1001      | Ana      | Álvarez   | ana.alvarez@est.edu.co    | 3001110001 | activo   | 2025-01-10     |           1
+  2 | 1002      | Bruno    | Benítez   | bruno.benitez@est.edu.co  | 3001110002 | activo   | 2025-01-11     |           1
+  3 | 1003      | Camila   | Castro    |                           | 3001110003 | activo   | 2025-01-12     |           1
+  4 | 1004      | Diego    | Duarte    | diego.duarte@est.edu.co   | 3001110004 | activo   | 2025-07-05     |           1
+  5 | 1005      | Elena    | Estrada   | elena.estrada@est.edu.co  | 3001110005 | inactivo | 2025-01-15     |           1
+  6 | 1006      | Felipe   | Fuentes   | felipe.fuentes@est.edu.co | 3001110006 | activo   | 2025-01-10     |           2
+  7 | 1007      | Gabriela | Gutiérrez | gabriela.guti@est.edu.co  | 3001110007 | activo   | 2025-01-14     |           2
+  8 | 1008      | Héctor   | Herrera   |                           | 3001110008 | activo   | 2025-07-06     |           2
+  9 | 1009      | Isabel   | Ibarra    | isabel.ibarra@est.edu.co  | 3001110009 | activo   | 2026-07-15     |           2
+ 10 | 1010      | Javier   | Jiménez   | javier.jimenez@est.edu.co | 3001110010 | activo   | 2025-07-08     |           3
+ 11 | 1011      | Karen    | Kuri      | karen.kuri@est.edu.co     | 3001110011 | activo   | 2026-07-20     |           3
+(11 rows)
+
+=== 1.2 Nombre, apellido y correo de todos los docentes ===
+ nombres | apellidos |              correo               
+---------+-----------+-----------------------------------
+ Laura   | Gómez     | laura.gomez@institucion.edu.co
+ Carlos  | Mendoza   | carlos.mendoza@institucion.edu.co
+ Ricardo | Pinto     | ricardo.pinto@institucion.edu.co
+ Andrés  | Rojas     | andres.rojas@institucion.edu.co
+ Sofía   | Vargas    | sofia.vargas@institucion.edu.co
+(5 rows)
+
+=== 1.3 Estudiantes activos ordenados por apellido y nombre ===
+ id | documento | apellidos | nombres  |          correo           | programa_id 
+----+-----------+-----------+----------+---------------------------+-------------
+  1 | 1001      | Álvarez   | Ana      | ana.alvarez@est.edu.co    |           1
+  2 | 1002      | Benítez   | Bruno    | bruno.benitez@est.edu.co  |           1
+  3 | 1003      | Castro    | Camila   |                           |           1
+  4 | 1004      | Duarte    | Diego    | diego.duarte@est.edu.co   |           1
+  6 | 1006      | Fuentes   | Felipe   | felipe.fuentes@est.edu.co |           2
+  7 | 1007      | Gutiérrez | Gabriela | gabriela.guti@est.edu.co  |           2
+  8 | 1008      | Herrera   | Héctor   |                           |           2
+  9 | 1009      | Ibarra    | Isabel   | isabel.ibarra@est.edu.co  |           2
+ 10 | 1010      | Jiménez   | Javier   | javier.jimenez@est.edu.co |           3
+ 11 | 1011      | Kuri      | Karen    | karen.kuri@est.edu.co     |           3
+(10 rows)
+
+=== 1.4 Estudiantes sin correo registrado ===
+ id | documento | nombres | apellidos | programa_id 
+----+-----------+---------+-----------+-------------
+  3 | 1003      | Camila  | Castro    |           1
+  8 | 1008      | Héctor  | Herrera   |           2
+(2 rows)
+
+=== 1.5 Programas cuyo nombre contenga una palabra sin distinguir mayúsculas ===
+ id |         nombre         | estado | sede_id 
+----+------------------------+--------+---------
+  1 | Ingeniería de Sistemas | activo |       1
+(1 row)
+
+=== 1.6 Sedes en orden alfabético por ciudad y nombre ===
+ id |    ciudad     |     nombre      | estado 
+----+---------------+-----------------+--------
+  1 | Bucaramanga   | Sede Principal  | activa
+  3 | Bucaramanga   | Sede Provenza   | activa
+  2 | Floridablanca | Sede Cañaveral  | activa
+  4 | Piedecuesta   | Sede Guatiguará | activa
+(4 rows)
+
+=== 1.7 Cursos entre dos cantidades de créditos (incluidos los extremos) ===
+ id | codigo  |              nombre              | creditos | estado 
+----+---------+----------------------------------+----------+--------
+  6 | ADM-105 | Gestión de Proyectos             |        3 | activo
+  4 | EST-201 | Estadística Aplicada             |        3 | activo
+  1 | BD-101  | Bases de Datos I                 |        4 | activo
+  2 | PRG-102 | Programación Orientada a Objetos |        4 | activo
+(4 rows)
+
+=== 1.8 Cursos cuyo código pertenezca a una lista de tres códigos ===
+ id | codigo  |         nombre          | creditos 
+----+---------+-------------------------+----------
+  1 | BD-101  | Bases de Datos I        |        4
+  8 | IA-401  | Inteligencia Artificial |        5
+  3 | MAT-103 | Cálculo Diferencial     |        5
+(3 rows)
+
+=== 1.9 Docentes vinculados durante un intervalo de fechas ===
+ id | documento | nombres | apellidos | fecha_vinculacion | estado 
+----+-----------+---------+-----------+-------------------+--------
+  1 | DOC001    | Carlos  | Mendoza   | 2021-02-15        | activo
+  2 | DOC002    | Laura   | Gómez     | 2022-07-01        | activo
+  3 | DOC003    | Andrés  | Rojas     | 2023-01-20        | activo
+(3 rows)
+
+=== 1.10 Estudiantes de un programa identificado por clave primaria ===
+ id | documento | nombres | apellidos |  estado  
+----+-----------+---------+-----------+----------
+  1 | 1001      | Ana     | Álvarez   | activo
+  2 | 1002      | Bruno   | Benítez   | activo
+  3 | 1003      | Camila  | Castro    | activo
+  4 | 1004      | Diego   | Duarte    | activo
+  5 | 1005      | Elena   | Estrada   | inactivo
+(5 rows)
+
+=== 1.11 Períodos que se encuentren abiertos ===
+ id | nombre | fecha_inicio | fecha_fin  | estado  
+----+--------+--------------+------------+---------
+  3 | 2026-2 | 2026-08-01   | 2026-12-20 | abierto
+(1 row)
+
+=== 1.12 Grupos abiertos con cupo igual o superior a un valor indicado ===
+ id | codigo | curso_id | periodo_id | sede_id | cupo | estado  
+----+--------+----------+------------+---------+------+---------
+  8 | MAT-G1 |        3 |          3 |       1 |    5 | abierto
+ 10 | EST-G1 |        4 |          3 |       2 |    5 | abierto
+ 13 | BD-G1  |        1 |          4 |       1 |    5 | abierto
+  6 | BD-G1  |        1 |          3 |       1 |    4 | abierto
+ 11 | ADM-G1 |        6 |          3 |       2 |    4 | abierto
+(5 rows)
+
+=== 1.13 Ciudades diferentes en las que existen sedes ===
+    ciudad     
+---------------
+ Bucaramanga
+ Floridablanca
+ Piedecuesta
+(3 rows)
+
+=== 1.14 Matrículas en un rango de fechas (estudiante, grupo y estado) ===
+ id | estudiante_id | grupo_id |    fecha_matricula     |   estado   
+----+---------------+----------+------------------------+------------
+ 13 |             1 |        6 | 2026-08-05 08:00:00-05 | confirmada
+ 17 |             7 |        7 | 2026-08-05 10:00:00-05 | confirmada
+ 14 |             2 |        6 | 2026-08-05 14:30:00-05 | confirmada
+ 21 |             1 |        8 | 2026-08-06 08:30:00-05 | confirmada
+ 15 |             3 |        6 | 2026-08-06 09:15:00-05 | confirmada
+ 18 |             8 |        7 | 2026-08-06 16:00:00-05 | confirmada
+ 19 |             9 |        7 | 2026-08-07 09:00:00-05 | pendiente
+ 22 |             8 |        8 | 2026-08-07 10:00:00-05 | confirmada
+ 24 |             2 |        9 | 2026-08-07 11:00:00-05 | confirmada
+ 26 |            10 |       10 | 2026-08-08 09:00:00-05 | confirmada
+ 16 |             6 |        6 | 2026-08-08 11:00:00-05 | confirmada
+ 25 |             3 |        9 | 2026-08-08 13:00:00-05 | confirmada
+(12 rows)
+
+=== 1.15 Cinco cursos con más créditos usando código como desempate ===
+ id | codigo  |              nombre              | creditos 
+----+---------+----------------------------------+----------
+  8 | IA-401  | Inteligencia Artificial          |        5
+  5 | ING-202 | Arquitectura de Software         |        5
+  3 | MAT-103 | Cálculo Diferencial              |        5
+  1 | BD-101  | Bases de Datos I                 |        4
+  2 | PRG-102 | Programación Orientada a Objetos |        4
+(5 rows)
+
+=== 2.1 Cada estudiante con su programa y sede ===
+ estudiante_id | documento |     estudiante     |               programa               |      sede      |    ciudad     
+---------------+-----------+--------------------+--------------------------------------+----------------+---------------
+             1 | 1001      | Ana Álvarez        | Ingeniería de Sistemas               | Sede Principal | Bucaramanga
+             2 | 1002      | Bruno Benítez      | Ingeniería de Sistemas               | Sede Principal | Bucaramanga
+             3 | 1003      | Camila Castro      | Ingeniería de Sistemas               | Sede Principal | Bucaramanga
+             4 | 1004      | Diego Duarte       | Ingeniería de Sistemas               | Sede Principal | Bucaramanga
+             5 | 1005      | Elena Estrada      | Ingeniería de Sistemas               | Sede Principal | Bucaramanga
+             6 | 1006      | Felipe Fuentes     | Tecnología en Desarrollo de Software | Sede Cañaveral | Floridablanca
+             7 | 1007      | Gabriela Gutiérrez | Tecnología en Desarrollo de Software | Sede Cañaveral | Floridablanca
+             8 | 1008      | Héctor Herrera     | Tecnología en Desarrollo de Software | Sede Cañaveral | Floridablanca
+             9 | 1009      | Isabel Ibarra      | Tecnología en Desarrollo de Software | Sede Cañaveral | Floridablanca
+            10 | 1010      | Javier Jiménez     | Administración de Empresas           | Sede Principal | Bucaramanga
+            11 | 1011      | Karen Kuri         | Administración de Empresas           | Sede Principal | Bucaramanga
+(11 rows)
+
+=== 2.2 Grupos con nombre de curso y docente (incluye grupos sin docente) ===
+ grupo_id | codigo_grupo |              curso               |       docente        |  estado   
+----------+--------------+----------------------------------+----------------------+-----------
+        1 | BD-G1        | Bases de Datos I                 | Carlos Mendoza       | cerrado
+        2 | PRG-G1       | Programación Orientada a Objetos | Laura Gómez          | cerrado
+        3 | BD-G1        | Bases de Datos I                 | Carlos Mendoza       | cerrado
+        4 | PRG-G1       | Programación Orientada a Objetos | Andrés Rojas         | cerrado
+        5 | MAT-G1       | Cálculo Diferencial              | Laura Gómez          | cerrado
+        6 | BD-G1        | Bases de Datos I                 | Carlos Mendoza       | abierto
+        7 | PRG-G1       | Programación Orientada a Objetos | Carlos Mendoza       | abierto
+        8 | MAT-G1       | Cálculo Diferencial              | Laura Gómez          | abierto
+        9 | ING-G1       | Arquitectura de Software         | Laura Gómez          | abierto
+       10 | EST-G1       | Estadística Aplicada             | Sin docente asignado | abierto
+       11 | ADM-G1       | Gestión de Proyectos             | Andrés Rojas         | abierto
+       12 | BD-G2        | Bases de Datos I                 | Sin docente asignado | cancelado
+       13 | BD-G1        | Bases de Datos I                 | Carlos Mendoza       | abierto
+(13 rows)
+
+=== 2.3 Cursos que pertenecen a cada programa ===
+ programa_id |               programa               | codigo_curso |              curso               | creditos 
+-------------+--------------------------------------+--------------+----------------------------------+----------
+           3 | Administración de Empresas           | ADM-105      | Gestión de Proyectos             |        3
+           3 | Administración de Empresas           | EST-201      | Estadística Aplicada             |        3
+           3 | Administración de Empresas           | MAT-103      | Cálculo Diferencial              |        5
+           4 | Diseño Digital                       | UX-301       | Diseño de Interfaces             |        2
+           1 | Ingeniería de Sistemas               | BD-101       | Bases de Datos I                 |        4
+           1 | Ingeniería de Sistemas               | IA-401       | Inteligencia Artificial          |        5
+           1 | Ingeniería de Sistemas               | ING-202      | Arquitectura de Software         |        5
+           1 | Ingeniería de Sistemas               | MAT-103      | Cálculo Diferencial              |        5
+           1 | Ingeniería de Sistemas               | PRG-102      | Programación Orientada a Objetos |        4
+           2 | Tecnología en Desarrollo de Software | BD-101       | Bases de Datos I                 |        4
+           2 | Tecnología en Desarrollo de Software | MAT-103      | Cálculo Diferencial              |        5
+           2 | Tecnología en Desarrollo de Software | PRG-102      | Programación Orientada a Objetos |        4
+           2 | Tecnología en Desarrollo de Software | UX-301       | Diseño de Interfaces             |        2
+(13 rows)
+
+=== 2.4 Matrículas confirmadas con estudiante, curso, grupo y período ===
+ matricula_id |     estudiante     |                   curso                    | grupo  | periodo |    fecha_matricula     
+--------------+--------------------+--------------------------------------------+--------+---------+------------------------
+            1 | Ana Álvarez        | BD-101 - Bases de Datos I                  | BD-G1  | 2025-1  | 2025-01-22 09:00:00-05
+            2 | Bruno Benítez      | BD-101 - Bases de Datos I                  | BD-G1  | 2025-1  | 2025-01-22 10:30:00-05
+            3 | Felipe Fuentes     | BD-101 - Bases de Datos I                  | BD-G1  | 2025-1  | 2025-01-23 11:00:00-05
+            4 | Ana Álvarez        | PRG-102 - Programación Orientada a Objetos | PRG-G1 | 2025-1  | 2025-01-24 08:15:00-05
+            5 | Gabriela Gutiérrez | PRG-102 - Programación Orientada a Objetos | PRG-G1 | 2025-1  | 2025-01-24 14:00:00-05
+            6 | Camila Castro      | BD-101 - Bases de Datos I                  | BD-G1  | 2025-2  | 2025-07-22 09:00:00-05
+            7 | Gabriela Gutiérrez | BD-101 - Bases de Datos I                  | BD-G1  | 2025-2  | 2025-07-22 15:00:00-05
+            8 | Héctor Herrera     | BD-101 - Bases de Datos I                  | BD-G1  | 2025-2  | 2025-07-23 10:00:00-05
+           11 | Ana Álvarez        | MAT-103 - Cálculo Diferencial              | MAT-G1 | 2025-2  | 2025-07-25 16:00:00-05
+           12 | Javier Jiménez     | MAT-103 - Cálculo Diferencial              | MAT-G1 | 2025-2  | 2025-07-26 09:45:00-05
+            9 | Bruno Benítez      | PRG-102 - Programación Orientada a Objetos | PRG-G1 | 2025-2  | 2025-07-24 08:30:00-05
+           10 | Felipe Fuentes     | PRG-102 - Programación Orientada a Objetos | PRG-G1 | 2025-2  | 2025-07-25 11:20:00-05
+           13 | Ana Álvarez        | BD-101 - Bases de Datos I                  | BD-G1  | 2026-2  | 2026-08-05 08:00:00-05
+           14 | Bruno Benítez      | BD-101 - Bases de Datos I                  | BD-G1  | 2026-2  | 2026-08-05 14:30:00-05
+           15 | Camila Castro      | BD-101 - Bases de Datos I                  | BD-G1  | 2026-2  | 2026-08-06 09:15:00-05
+           16 | Felipe Fuentes     | BD-101 - Bases de Datos I                  | BD-G1  | 2026-2  | 2026-08-08 11:00:00-05
+           26 | Javier Jiménez     | EST-201 - Estadística Aplicada             | EST-G1 | 2026-2  | 2026-08-08 09:00:00-05
+           24 | Bruno Benítez      | ING-202 - Arquitectura de Software         | ING-G1 | 2026-2  | 2026-08-07 11:00:00-05
+           25 | Camila Castro      | ING-202 - Arquitectura de Software         | ING-G1 | 2026-2  | 2026-08-08 13:00:00-05
+           21 | Ana Álvarez        | MAT-103 - Cálculo Diferencial              | MAT-G1 | 2026-2  | 2026-08-06 08:30:00-05
+           22 | Héctor Herrera     | MAT-103 - Cálculo Diferencial              | MAT-G1 | 2026-2  | 2026-08-07 10:00:00-05
+           23 | Javier Jiménez     | MAT-103 - Cálculo Diferencial              | MAT-G1 | 2026-2  | 2026-08-09 15:00:00-05
+           17 | Gabriela Gutiérrez | PRG-102 - Programación Orientada a Objetos | PRG-G1 | 2026-2  | 2026-08-05 10:00:00-05
+           18 | Héctor Herrera     | PRG-102 - Programación Orientada a Objetos | PRG-G1 | 2026-2  | 2026-08-06 16:00:00-05
+(24 rows)
+
+=== 2.5 Cantidad de estudiantes por programa (incluidos programas sin estudiantes) ===
+ programa_id |               programa               | total_estudiantes 
+-------------+--------------------------------------+-------------------
+           1 | Ingeniería de Sistemas               |                 5
+           2 | Tecnología en Desarrollo de Software |                 4
+           3 | Administración de Empresas           |                 2
+           5 | Contaduría Nocturna                  |                 0
+           4 | Diseño Digital                       |                 0
+(5 rows)
+
+=== 2.6 Programas con más de N estudiantes activos ===
+ programa_id |               programa               | estudiantes_activos 
+-------------+--------------------------------------+---------------------
+           1 | Ingeniería de Sistemas               |                   4
+           2 | Tecnología en Desarrollo de Software |                   4
+(2 rows)
+
+=== 2.7 Grupos ofrecidos por cada curso (incluidos cursos sin grupos) ===
+ curso_id | codigo  |              nombre              | total_grupos 
+----------+---------+----------------------------------+--------------
+        1 | BD-101  | Bases de Datos I                 |            5
+        2 | PRG-102 | Programación Orientada a Objetos |            3
+        3 | MAT-103 | Cálculo Diferencial              |            2
+        6 | ADM-105 | Gestión de Proyectos             |            1
+        4 | EST-201 | Estadística Aplicada             |            1
+        5 | ING-202 | Arquitectura de Software         |            1
+        8 | IA-401  | Inteligencia Artificial          |            0
+        7 | UX-301  | Diseño de Interfaces             |            0
+(8 rows)
+
+=== 2.8 Docentes y cantidad de grupos en un período indicado (incluye docentes sin grupos) ===
+ docente_id |    docente     |  estado  | grupos_en_periodo 
+------------+----------------+----------+-------------------
+          2 | Laura Gómez    | activo   |                 2
+          1 | Carlos Mendoza | activo   |                 2
+          3 | Andrés Rojas   | activo   |                 1
+          5 | Ricardo Pinto  | inactivo |                 0
+          4 | Sofía Vargas   | activo   |                 0
+(5 rows)
+
+=== 2.9 Cantidad de matrículas confirmadas por grupo (incluye grupos sin confirmadas) ===
+ grupo_id | periodo |  curso  | grupo  | matriculas_confirmadas 
+----------+---------+---------+--------+------------------------
+        1 | 2025-1  | BD-101  | BD-G1  |                      3
+        2 | 2025-1  | PRG-102 | PRG-G1 |                      2
+        3 | 2025-2  | BD-101  | BD-G1  |                      3
+        4 | 2025-2  | PRG-102 | PRG-G1 |                      2
+        5 | 2025-2  | MAT-103 | MAT-G1 |                      2
+        6 | 2026-2  | BD-101  | BD-G1  |                      4
+        7 | 2026-2  | PRG-102 | PRG-G1 |                      2
+        8 | 2026-2  | MAT-103 | MAT-G1 |                      3
+        9 | 2026-2  | ING-202 | ING-G1 |                      2
+       10 | 2026-2  | EST-201 | EST-G1 |                      1
+       11 | 2026-2  | ADM-105 | ADM-G1 |                      0
+       12 | 2026-2  | BD-101  | BD-G2  |                      0
+       13 | 2027-1  | BD-101  | BD-G1  |                      0
+(13 rows)
+
+=== 2.10 Grupos cuya ocupación confirmada es igual a su cupo ===
+ grupo_id | periodo |  curso  | grupo  | cupo | matriculas_confirmadas 
+----------+---------+---------+--------+------+------------------------
+        1 | 2025-1  | BD-101  | BD-G1  |    3 |                      3
+        6 | 2026-2  | BD-101  | BD-G1  |    4 |                      4
+        7 | 2026-2  | PRG-102 | PRG-G1 |    2 |                      2
+(3 rows)
+
+=== 2.11 Estudiantes sin matrículas confirmadas en un período indicado ===
+ estudiante_id | documento |  estudiante   |  estado  
+---------------+-----------+---------------+----------
+             4 | 1004      | Diego Duarte  | activo
+             5 | 1005      | Elena Estrada | inactivo
+             9 | 1009      | Isabel Ibarra | activo
+            11 | 1011      | Karen Kuri    | activo
+(4 rows)
+
+=== 2.12 Cursos que no han sido ofertados en ningún grupo ===
+ curso_id | codigo |         nombre          | creditos 
+----------+--------+-------------------------+----------
+        8 | IA-401 | Inteligencia Artificial |        5
+        7 | UX-301 | Diseño de Interfaces    |        2
+(2 rows)
+
+=== 2.13 Matrículas pendientes, confirmadas y canceladas por período en columnas ===
+ periodo_id | periodo | pendientes | confirmadas | canceladas 
+------------+---------+------------+-------------+------------
+          1 | 2025-1  |          0 |           5 |          0
+          2 | 2025-2  |          0 |           7 |          0
+          3 | 2026-2  |          2 |          12 |          2
+          4 | 2027-1  |          0 |           0 |          0
+(4 rows)
+
+=== 2.14 Grupos con cupo, matrículas confirmadas y cupos disponibles ===
+ grupo_id | periodo |  curso  | grupo  | cupo | matriculas_confirmadas | cupos_disponibles 
+----------+---------+---------+--------+------+------------------------+-------------------
+        1 | 2025-1  | BD-101  | BD-G1  |    3 |                      3 |                 0
+        2 | 2025-1  | PRG-102 | PRG-G1 |    4 |                      2 |                 2
+        3 | 2025-2  | BD-101  | BD-G1  |    4 |                      3 |                 1
+        4 | 2025-2  | PRG-102 | PRG-G1 |    3 |                      2 |                 1
+        5 | 2025-2  | MAT-103 | MAT-G1 |    4 |                      2 |                 2
+        6 | 2026-2  | BD-101  | BD-G1  |    4 |                      4 |                 0
+        7 | 2026-2  | PRG-102 | PRG-G1 |    2 |                      2 |                 0
+        8 | 2026-2  | MAT-103 | MAT-G1 |    5 |                      3 |                 2
+        9 | 2026-2  | ING-202 | ING-G1 |    3 |                      2 |                 1
+       10 | 2026-2  | EST-201 | EST-G1 |    5 |                      1 |                 4
+       11 | 2026-2  | ADM-105 | ADM-G1 |    4 |                      0 |                 4
+       12 | 2026-2  | BD-101  | BD-G2  |    5 |                      0 |                 5
+       13 | 2027-1  | BD-101  | BD-G1  |    5 |                      0 |                 5
+(13 rows)
+
+=== 2.15 Cantidad de actividades activas y suma de pesos por grupo ===
+ grupo_id | periodo |  curso  | grupo  | actividades_activas | suma_pesos 
+----------+---------+---------+--------+---------------------+------------
+        1 | 2025-1  | BD-101  | BD-G1  |                   2 |     100.00
+        2 | 2025-1  | PRG-102 | PRG-G1 |                   2 |     100.00
+        3 | 2025-2  | BD-101  | BD-G1  |                   2 |     100.00
+        4 | 2025-2  | PRG-102 | PRG-G1 |                   2 |     100.00
+        5 | 2025-2  | MAT-103 | MAT-G1 |                   2 |     100.00
+        6 | 2026-2  | BD-101  | BD-G1  |                   3 |     100.00
+        7 | 2026-2  | PRG-102 | PRG-G1 |                   2 |      70.00
+        8 | 2026-2  | MAT-103 | MAT-G1 |                   2 |     100.00
+        9 | 2026-2  | ING-202 | ING-G1 |                   0 |       0.00
+       10 | 2026-2  | EST-201 | EST-G1 |                   1 |      50.00
+       11 | 2026-2  | ADM-105 | ADM-G1 |                   0 |       0.00
+       12 | 2026-2  | BD-101  | BD-G2  |                   0 |       0.00
+       13 | 2027-1  | BD-101  | BD-G1  |                   0 |       0.00
+(13 rows)
+
+=== 2.16 Actividades de un grupo con cantidad de calificaciones registradas ===
+ actividad_id |  actividad   |   fecha    | peso  | estado | calificaciones_registradas 
+--------------+--------------+------------+-------+--------+----------------------------
+           11 | Parcial 1    | 2026-09-15 | 30.00 | activa |                          4
+           12 | Taller SQL   | 2026-10-20 | 30.00 | activa |                          4
+           13 | Examen Final | 2026-11-20 | 40.00 | activa |                          3
+(3 rows)
+
+=== 2.17 Sedes que no tengan programas activos ===
+ sede_id |      sede       |   ciudad    | estado 
+---------+-----------------+-------------+--------
+       3 | Sede Provenza   | Bucaramanga | activa
+       4 | Sede Guatiguará | Piedecuesta | activa
+(2 rows)
+
+=== 2.18 Programas y estudiantes distintos por sede (sin duplicados por JOIN) ===
+ sede_id |      sede       |    ciudad     | total_programas | total_estudiantes 
+---------+-----------------+---------------+-----------------+-------------------
+       1 | Sede Principal  | Bucaramanga   |               2 |                 7
+       2 | Sede Cañaveral  | Floridablanca |               2 |                 4
+       3 | Sede Provenza   | Bucaramanga   |               1 |                 0
+       4 | Sede Guatiguará | Piedecuesta   |               0 |                 0
+(4 rows)
+
+=== 2.19 Grupos en los que se haya matriculado un estudiante indicado y estado ===
+   estudiante   | periodo | curso_codigo |              curso               | grupo  | estado_matricula |    fecha_matricula     
+----------------+---------+--------------+----------------------------------+--------+------------------+------------------------
+ Felipe Fuentes | 2025-1  | BD-101       | Bases de Datos I                 | BD-G1  | confirmada       | 2025-01-23 11:00:00-05
+ Felipe Fuentes | 2025-2  | PRG-102      | Programación Orientada a Objetos | PRG-G1 | confirmada       | 2025-07-25 11:20:00-05
+ Felipe Fuentes | 2026-2  | BD-101       | Bases de Datos I                 | BD-G1  | confirmada       | 2026-08-08 11:00:00-05
+(3 rows)
+
+=== 2.20 Cursos que pertenecen a más de un programa ===
+ curso_id | codigo  |              nombre              | cantidad_programas 
+----------+---------+----------------------------------+--------------------
+        3 | MAT-103 | Cálculo Diferencial              |                  3
+        1 | BD-101  | Bases de Datos I                 |                  2
+        2 | PRG-102 | Programación Orientada a Objetos |                  2
+        7 | UX-301  | Diseño de Interfaces             |                  2
+(4 rows)
+
